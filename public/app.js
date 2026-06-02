@@ -33,7 +33,7 @@ async function handleLogin(event) {
 
     const data = await response.json();
     localStorage.setItem('jwtToken', data.token);
-    window.location.href = '/cadastro';
+    window.location.href = '/Home';
   } catch (error) {
     showMessage(error.message);
   }

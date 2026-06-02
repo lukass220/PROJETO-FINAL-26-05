@@ -24,23 +24,22 @@ app.use(logMiddleware);
 const routes = require('./SRC/Routes/buscaRoutes');
 
 app.use('/auth', authRoutes);
-app.use('/', routes);
+app.use('/busca', routes);
 
 // ======================================================
 // PÁGINAS
 // ======================================================
 
-app.get('/cadastro', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'cadastro.html'));
+app.get('/Home', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public/Pages', 'Home.html'));
+});
+
+app.get('/index', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public/Pages', 'index.html'));
 });
 
 app.get('/', (req, res) => {
-    res.json({
-        mensagem: 'API de Questões com PostgreSQL',
-        versao: '3.0',
-        ambiente: process.env.NODE_ENV || 'development',
-        banco: 'PostgreSQL'
-    });
+    res.sendFile(path.join(__dirname, 'public/Pages', 'Home.html'));
 });
 
 // ======================================================
